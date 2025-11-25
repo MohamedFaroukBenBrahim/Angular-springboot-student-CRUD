@@ -1,0 +1,33 @@
+<div class="p-6">
+  <h2 class="text-2xl font-bold mb-4 text-center">Student List</h2>
+    <a class="btn btn-success" [routerLink]="['/student/add']">Add Student</a> 
+  <div *ngIf="students.length; else noData">
+    <table class="table table text-center table-borderless">
+      <thead class="bg-gray-200">
+        <tr>
+          <th class="py-2 px-4 border-b">ID</th>
+          <th class="py-2 px-4 border-b">Name</th>
+          <th class="py-2 px-4 border-b">Family Name</th>
+          <th class="py-2 px-4 border-b">Born Date</th>
+          <th class="py-2 px-4 border-b">Actions</th>
+          
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let s of students" class="text-center hover:bg-gray-100">
+          <td class="py-2 px-4 border-b">{{ s.id }}</td>
+          <td class="py-2 px-4 border-b">{{ s.name }}</td>
+          <td class="py-2 px-4 border-b">{{ s.familyName }}</td>
+          <td class="py-2 px-4 border-b">{{ s.bornDate }}</td> 
+          <td>
+            <a [routerLink]="['/student/edit', s.id]" class="btn btn-sm btn-primary me-2">Edit</a>
+            <button class="btn btn-sm btn-danger" (click)="deleteStudent(s.id)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <ng-template #noData>
+    <p class="text-center text-gray-500">No students found.</p>
+  </ng-template>
+</div>
